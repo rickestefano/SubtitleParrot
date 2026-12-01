@@ -9,12 +9,12 @@ Aplicação web de legendagem e tradução com IA, publicada em https://subtitle
 - `public/`: JavaScript, CSS, imagens, fontes e vídeo de demonstração.
 - `i18n/`: textos em português, inglês e espanhol.
 - `content/seo/`: conteúdo das páginas de busca.
-- `tools/`: ferramentas de identidade visual.
+- `tools/`: ferramentas de identidade visual. `make-og.py` precisa de Python 3 e Pillow.
 - `ops/`: cópias das configurações e scripts usados no servidor.
 - `docs/`: operação e fluxo de alterações.
 
 ## Desenvolvimento local
-Requer Node.js 22 com suporte a `node:sqlite`. A versão observada no servidor é 22.22.1.
+Requer Node.js 22 ou superior (`engines` em `package.json`) com suporte a `node:sqlite`. A versão observada no servidor é 22.22.1.
 O package.json atual não declara dependências npm externas.
 
 ```bash
@@ -33,7 +33,7 @@ Não use a pasta de dados de produção em desenvolvimento.
 - Resend: emails.
 - GA4: identificação de medição opcional.
 
-As chaves ficam no ambiente. `.env.example` contém apenas nomes e valores de desenvolvimento.
+As chaves ficam no ambiente. `.env.example` lista cada variável lida pelo processo, com padrões de desenvolvimento e sem segredos. `DODO_*_TEST` e `NODE_ENV` estão à parte: o código não as lê.
 Veja [operação](docs/OPERACAO.md), [contribuição](CONTRIBUTING.md) e [alterações](CHANGELOG.md).
 
 ## Histórico
