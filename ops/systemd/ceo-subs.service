@@ -1,0 +1,28 @@
+[Unit]
+Description=SubtitleParrot web app (CEO bot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ceo/subs
+EnvironmentFile=/home/ubuntu/ceo/subs/.env
+ExecStart=/usr/bin/node --max-old-space-size=160 server.js
+Restart=always
+RestartSec=3
+MemoryHigh=200M
+MemoryMax=260M
+MemorySwapMax=128M
+CPUQuota=80%
+TasksMax=64
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+# Dados e artefatos de execução
+/data/
+/node_modules/
+/backups/
+/tmp/
+/cache/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+*.tgz
+*.tar.gz
+.DS_Store

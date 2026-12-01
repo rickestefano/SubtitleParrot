@@ -1,0 +1,2 @@
+*/30 * * * * /home/ubuntu/bin/disk-check.sh
+30 3 * * * /home/ubuntu/bin/backup-subs.sh >> /home/ubuntu/backup-subs.log 2>&1
